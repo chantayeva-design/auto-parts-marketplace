@@ -1,0 +1,86 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-parts
+      author: student
+      changes:
+        - createTable:
+            tableName: parts
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: article
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: manufacturer
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: category
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: description
+                  type: VARCHAR(1000)
+
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: part_car_models
+            columns:
+              - column:
+                  name: part_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: car_model_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addPrimaryKey:
+            tableName: part_car_models
+            columnNames: part_id, car_model_id
+            constraintName: part_car_models_pk
+
+        - addForeignKeyConstraint:
+            baseTableName: part_car_models
+            baseColumnNames: part_id
+            referencedTableName: parts
+            referencedColumnNames: id
+            constraintName: part_car_models_part_fk
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: part_car_models
+            baseColumnNames: car_model_id
+            referencedTableName: car_models
+            referencedColumnNames: id
+            constraintName: part_car_models_car_model_fk
+            onDelete: CASCADE

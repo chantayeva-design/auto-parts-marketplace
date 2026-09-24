@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-create-cart
+      author: student
+      changes:
+        - createTable:
+            tableName: cart_items
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: store_offer_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: quantity
+                  type: INT
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: cart_items
+            columnNames: user_id, store_offer_id
+            constraintName: cart_items_user_offer_unique
+
+        - addForeignKeyConstraint:
+            baseTableName: cart_items
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: cart_items_user_fk
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: cart_items
+            baseColumnNames: store_offer_id
+            referencedTableName: store_offers
+            referencedColumnNames: id
+            constraintName: cart_items_store_offer_fk
+            onDelete: CASCADE

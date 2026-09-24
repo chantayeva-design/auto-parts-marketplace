@@ -1,0 +1,161 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-insert-stores-offers-data
+      author: student
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: seller@example.com
+
+              - column:
+                  name: password
+                  value: "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
+
+              - column:
+                  name: full_name
+                  value: Test Seller
+
+              - column:
+                  name: active
+                  valueBoolean: true
+
+              - column:
+                  name: created_at
+                  valueComputed: CURRENT_TIMESTAMP
+
+        - insert:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'seller@example.com')"
+
+              - column:
+                  name: role
+                  value: SELLER
+
+        - insert:
+            tableName: stores
+            columns:
+              - column:
+                  name: name
+                  value: Baku Auto Parts
+
+              - column:
+                  name: address
+                  value: Bakı, Nərimanov rayonu
+
+              - column:
+                  name: latitude
+                  valueNumeric: 40.4093
+
+              - column:
+                  name: longitude
+                  valueNumeric: 49.8671
+
+              - column:
+                  name: seller_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'seller@example.com')"
+
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: stores
+            columns:
+              - column:
+                  name: name
+                  value: Ganja Parts Center
+
+              - column:
+                  name: address
+                  value: Gəncə şəhəri, Mərkəz
+
+              - column:
+                  name: latitude
+                  valueNumeric: 40.6828
+
+              - column:
+                  name: longitude
+                  valueNumeric: 46.3606
+
+              - column:
+                  name: seller_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'seller@example.com')"
+
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: store_offers
+            columns:
+              - column:
+                  name: store_id
+                  valueComputed: "(SELECT id FROM stores WHERE name = 'Baku Auto Parts')"
+
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'OIL-001')"
+
+              - column:
+                  name: price
+                  valueNumeric: 45.00
+
+              - column:
+                  name: stock_quantity
+                  valueNumeric: 15
+
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: store_offers
+            columns:
+              - column:
+                  name: store_id
+                  valueComputed: "(SELECT id FROM stores WHERE name = 'Ganja Parts Center')"
+
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'OIL-001')"
+
+              - column:
+                  name: price
+                  valueNumeric: 39.00
+
+              - column:
+                  name: stock_quantity
+                  valueNumeric: 8
+
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: store_offers
+            columns:
+              - column:
+                  name: store_id
+                  valueComputed: "(SELECT id FROM stores WHERE name = 'Baku Auto Parts')"
+
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'BRAKE-001')"
+
+              - column:
+                  name: price
+                  valueNumeric: 70.00
+
+              - column:
+                  name: stock_quantity
+                  valueNumeric: 10
+
+              - column:
+                  name: active
+                  valueBoolean: true

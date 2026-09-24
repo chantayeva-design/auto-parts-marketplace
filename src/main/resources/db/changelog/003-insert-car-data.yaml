@@ -1,0 +1,148 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-insert-car-data
+      author: student
+      changes:
+        - insert:
+            tableName: car_brands
+            columns:
+              - column:
+                  name: name
+                  value: Toyota
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_brands
+            columns:
+              - column:
+                  name: name
+                  value: BMW
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_brands
+            columns:
+              - column:
+                  name: name
+                  value: Mercedes-Benz
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_brands
+            columns:
+              - column:
+                  name: name
+                  value: Hyundai
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'Toyota')"
+              - column:
+                  name: name
+                  value: Corolla
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'Toyota')"
+              - column:
+                  name: name
+                  value: Camry
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'BMW')"
+              - column:
+                  name: name
+                  value: 3 Series
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'BMW')"
+              - column:
+                  name: name
+                  value: X5
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'Mercedes-Benz')"
+              - column:
+                  name: name
+                  value: C-Class
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'Mercedes-Benz')"
+              - column:
+                  name: name
+                  value: E-Class
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'Hyundai')"
+              - column:
+                  name: name
+                  value: Elantra
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: brand_id
+                  valueComputed: "(SELECT id FROM car_brands WHERE name = 'Hyundai')"
+              - column:
+                  name: name
+                  value: Tucson
+              - column:
+                  name: active
+                  valueBoolean: true

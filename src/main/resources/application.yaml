@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: AutoPartsMarketPlace
+
+  config:
+    import: optional:classpath:application-local.yml
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/autoPartsMarketPlace
+    username: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+jwt:
+  expiration: 86400000
+
+
+#spring:
+#  application:
+#    name: AutoPartsMarketPlace
+#
+#
+##    profiles:
+##      active: dev
+#
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/postgres
+#    username: autoparts
+#    password: password
+#    driver-class-name: org.postgresql.Driver
+#  spring:
+##    jpa:
+##      generate-ddl: true
+#
+#      jpa:
+#        show-sql: true
+#
+#
+#        jwt:
+#          secret: 1234567891234567891234567891234567891234567891234567891234567891
+#          expiration: 3600000
+#
+#  #    properties:
+#  #      hibernate:
+#  #        format_sql: true
+#  #        default_schema: public
+#  #
+#
+#  liquibase:
+#    enabled: true
+#    change-log: classpath:db/001-users.yaml
+##
+##logging:
+##  level:
+##    org:
+##      hibernate:
+##        SQL: DEBUG

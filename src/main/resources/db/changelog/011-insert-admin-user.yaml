@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-insert-admin-user
+      author: student
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: admin@example.com
+
+              - column:
+                  name: password
+                  value: "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
+
+              - column:
+                  name: full_name
+                  value: System Admin
+
+              - column:
+                  name: active
+                  valueBoolean: true
+
+              - column:
+                  name: created_at
+                  valueComputed: CURRENT_TIMESTAMP
+
+        - insert:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'admin@example.com')"
+
+              - column:
+                  name: role
+                  value: ADMIN

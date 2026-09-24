@@ -1,0 +1,142 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-insert-parts-data
+      author: student
+      changes:
+        - insert:
+            tableName: parts
+            columns:
+              - column:
+                  name: article
+                  value: OIL-001
+              - column:
+                  name: name
+                  value: Mühərrik yağı 5W-30
+              - column:
+                  name: manufacturer
+                  value: Mobil
+              - column:
+                  name: category
+                  value: OIL
+              - column:
+                  name: description
+                  value: Sintetik mühərrik yağı
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: parts
+            columns:
+              - column:
+                  name: article
+                  value: BRAKE-001
+              - column:
+                  name: name
+                  value: Əyləc bəndi
+              - column:
+                  name: manufacturer
+                  value: Bosch
+              - column:
+                  name: category
+                  value: BRAKE
+              - column:
+                  name: description
+                  value: Ön əyləc bəndi dəsti
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: parts
+            columns:
+              - column:
+                  name: article
+                  value: FILTER-001
+              - column:
+                  name: name
+                  value: Hava filtri
+              - column:
+                  name: manufacturer
+                  value: MANN
+              - column:
+                  name: category
+                  value: FILTER
+              - column:
+                  name: description
+                  value: Mühərrik üçün hava filtri
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: parts
+            columns:
+              - column:
+                  name: article
+                  value: SUSPENSION-001
+              - column:
+                  name: name
+                  value: Amortizator
+              - column:
+                  name: manufacturer
+                  value: KYB
+              - column:
+                  name: category
+                  value: SUSPENSION
+              - column:
+                  name: description
+                  value: Ön amortizator
+              - column:
+                  name: active
+                  valueBoolean: true
+
+        - insert:
+            tableName: part_car_models
+            columns:
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'OIL-001')"
+              - column:
+                  name: car_model_id
+                  valueComputed: "(SELECT id FROM car_models WHERE name = 'Corolla')"
+
+        - insert:
+            tableName: part_car_models
+            columns:
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'OIL-001')"
+              - column:
+                  name: car_model_id
+                  valueComputed: "(SELECT id FROM car_models WHERE name = 'Camry')"
+
+        - insert:
+            tableName: part_car_models
+            columns:
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'BRAKE-001')"
+              - column:
+                  name: car_model_id
+                  valueComputed: "(SELECT id FROM car_models WHERE name = 'Corolla')"
+
+        - insert:
+            tableName: part_car_models
+            columns:
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'FILTER-001')"
+              - column:
+                  name: car_model_id
+                  valueComputed: "(SELECT id FROM car_models WHERE name = 'Elantra')"
+
+        - insert:
+            tableName: part_car_models
+            columns:
+              - column:
+                  name: part_id
+                  valueComputed: "(SELECT id FROM parts WHERE article = 'SUSPENSION-001')"
+              - column:
+                  name: car_model_id
+                  valueComputed: "(SELECT id FROM car_models WHERE name = 'X5')"

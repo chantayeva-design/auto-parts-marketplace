@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-create-messages
+      author: student
+      changes:
+        - createTable:
+            tableName: marketplace_messages
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: sender_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: recipient_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: text
+                  type: VARCHAR(1000)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: marketplace_messages
+            baseColumnNames: sender_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: marketplace_messages_sender_fk
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: marketplace_messages
+            baseColumnNames: recipient_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: marketplace_messages_recipient_fk
+            onDelete: CASCADE
