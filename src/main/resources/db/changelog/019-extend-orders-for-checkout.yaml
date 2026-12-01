@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 019-extend-orders-for-checkout
+      author: student
+      changes:
+        - addColumn:
+            tableName: customer_orders
+            columns:
+              - column:
+                  name: subtotal_price
+                  type: DECIMAL(14,2)
+                  defaultValueNumeric: 0.00
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: discount_amount
+                  type: DECIMAL(14,2)
+                  defaultValueNumeric: 0.00
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: promotion_code
+                  type: VARCHAR(50)
+
+              - column:
+                  name: delivery_title
+                  type: VARCHAR(100)
+
+              - column:
+                  name: delivery_city
+                  type: VARCHAR(100)
+
+              - column:
+                  name: delivery_address_line
+                  type: VARCHAR(300)
+
+              - column:
+                  name: delivery_latitude
+                  type: DOUBLE
+
+              - column:
+                  name: delivery_longitude
+                  type: DOUBLE
+
+        - sql:
+            sql: |
+              UPDATE customer_orders
+              SET subtotal_price = total_price
+              WHERE subtotal_price = 0.00;

@@ -42,3 +42,6 @@ application-local.yml
 src/main/resources/application-local.yml
 src/main/resources/applicationijllk.properties
 *.log
+
+# Local Groovy SDK installed for IntelliJ
+lib/

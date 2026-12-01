@@ -1,0 +1,134 @@
+databaseChangeLog:
+  - changeSet:
+      id: 016-create-wallets
+      author: student
+      changes:
+        - createTable:
+            tableName: user_wallets
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: balance
+                  type: DECIMAL(14,2)
+                  defaultValueNumeric: 0.00
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+
+        - addForeignKeyConstraint:
+            baseTableName: user_wallets
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: user_wallets_user_fk
+
+        - createTable:
+            tableName: wallet_transactions
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: wallet_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: order_id
+                  type: BIGINT
+
+              - column:
+                  name: transaction_type
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: amount
+                  type: DECIMAL(14,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: balance_before
+                  type: DECIMAL(14,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: balance_after
+                  type: DECIMAL(14,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: wallet_transactions
+            baseColumnNames: wallet_id
+            referencedTableName: user_wallets
+            referencedColumnNames: id
+            constraintName: wallet_transactions_wallet_fk
+
+        - addForeignKeyConstraint:
+            baseTableName: wallet_transactions
+            baseColumnNames: order_id
+            referencedTableName: customer_orders
+            referencedColumnNames: id
+            constraintName: wallet_transactions_order_fk
+
+        - sql:
+            sql: |
+              INSERT INTO user_wallets (
+                  user_id,
+                  balance,
+                  created_at,
+                  deleted
+              )
+              SELECT
+                  id,
+                  0.00,
+                  CURRENT_TIMESTAMP,
+                  false
+              FROM users
+              ON CONFLICT (user_id) DO NOTHING;

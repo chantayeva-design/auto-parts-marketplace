@@ -1,0 +1,149 @@
+databaseChangeLog:
+  - changeSet:
+      id: 018-create-promotions
+      author: student
+      changes:
+        - createTable:
+            tableName: promotions
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: code
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: promotion_type
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: discount_value
+                  type: DECIMAL(14,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: minimum_order_amount
+                  type: DECIMAL(14,2)
+                  defaultValueNumeric: 0.00
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: starts_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: ends_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: usage_limit
+                  type: INT
+
+              - column:
+                  name: usage_count
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+
+        - createTable:
+            tableName: promotion_usages
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: promotion_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: order_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: promotion_usages
+            baseColumnNames: promotion_id
+            referencedTableName: promotions
+            referencedColumnNames: id
+            constraintName: promotion_usages_promotion_fk
+
+        - addForeignKeyConstraint:
+            baseTableName: promotion_usages
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: promotion_usages_user_fk
+
+        - addForeignKeyConstraint:
+            baseTableName: promotion_usages
+            baseColumnNames: order_id
+            referencedTableName: customer_orders
+            referencedColumnNames: id
+            constraintName: promotion_usages_order_fk
+
+        - addUniqueConstraint:
+            tableName: promotion_usages
+            columnNames: promotion_id, user_id
+            constraintName: promotion_usages_promotion_user_unique

@@ -16,7 +16,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) {
-        return userRepository.findByEmailIgnoreCase(email)
+        return userRepository
+                .findByEmailIgnoreCaseAndDeletedFalse(email)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 ErrorMessages.userNotFound

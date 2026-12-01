@@ -37,3 +37,21 @@ databaseChangeLog:
 
   - include:
       file: db/changelog/013-fix-seller-password.yaml
+
+  - include:
+      file: db/changelog/014-add-created-at.yaml
+
+  - include:
+      file: db/changelog/015-add-soft-delete.yaml
+
+  - include:
+      file: db/changelog/016-create-wallets.yaml
+
+  - include:
+      file: db/changelog/017-create-user-addresses.yaml
+
+  - include:
+      file: db/changelog/018-create-promotions.yaml
+
+  - include:
+      file: db/changelog/019-extend-orders-for-checkout.yaml

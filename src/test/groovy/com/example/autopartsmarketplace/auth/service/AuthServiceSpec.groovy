@@ -9,6 +9,7 @@ import com.example.autopartsmarketplace.user.mapper.UserMapper
 import com.example.autopartsmarketplace.user.repository.UserRepository
 import org.springframework.security.crypto.password.PasswordEncoder
 import spock.lang.Specification
+import com.example.autopartsmarketplace.auth.service.impl.AuthServiceImpl
 
 import java.util.Set
 
@@ -19,7 +20,7 @@ class AuthServiceSpec extends Specification {
     PasswordEncoder passwordEncoder = Mock()
     JwtService jwtService = Mock()
 
-    AuthService authService = new AuthService(
+    AuthService authService = new AuthServiceImpl(
             userRepository,
             userMapper,
             passwordEncoder,

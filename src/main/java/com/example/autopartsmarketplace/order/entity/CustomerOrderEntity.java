@@ -41,6 +41,28 @@ public class CustomerOrderEntity {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal totalPrice;
 
+    @Column(nullable = false, precision = 14, scale = 2)
+    private BigDecimal subtotalPrice;
+
+    @Column(nullable = false, precision = 14, scale = 2)
+    private BigDecimal discountAmount = BigDecimal.ZERO;
+
+    @Column(length = 50)
+    private String promotionCode;
+
+    @Column(length = 100)
+    private String deliveryTitle;
+
+    @Column(length = 100)
+    private String deliveryCity;
+
+    @Column(length = 300)
+    private String deliveryAddressLine;
+
+    private Double deliveryLatitude;
+
+    private Double deliveryLongitude;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

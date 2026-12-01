@@ -16,6 +16,14 @@ public class OrderResponseDto {
     private Long id;
     private OrderStatus status;
     private BigDecimal totalPrice;
+    private BigDecimal subtotalPrice;
+    private BigDecimal discountAmount;
+    private String promotionCode;
+    private String deliveryTitle;
+    private String deliveryCity;
+    private String deliveryAddressLine;
+    private Double deliveryLatitude;
+    private Double deliveryLongitude;
     private LocalDateTime createdAt;
     private List<OrderItemResponseDto> items;
 }

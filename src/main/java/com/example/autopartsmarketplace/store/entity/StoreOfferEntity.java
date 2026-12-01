@@ -14,6 +14,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import jakarta.persistence.PrePersist;
+
+import java.time.LocalDateTime;
+
 import java.math.BigDecimal;
 
 @Entity
@@ -48,4 +52,22 @@ public class StoreOfferEntity {
 
     @Column(nullable = false)
     private Boolean active = true;
+    @Column(nullable = false)
+    private Boolean deleted = false;
+
+    private LocalDateTime deletedAt;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void setCreatedAt() {
+        createdAt = LocalDateTime.now();
+    }
+
+    public void markDeleted() {
+        deleted = true;
+        deletedAt = LocalDateTime.now();
+        active = false;
+    }
 }

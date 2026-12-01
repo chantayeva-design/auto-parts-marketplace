@@ -15,6 +15,9 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import jakarta.persistence.PrePersist;
+
+import java.time.LocalDateTime;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -49,6 +52,11 @@ public class PartEntity {
     @Column(nullable = false)
     private Boolean active = true;
 
+    @Column(nullable = false)
+    private Boolean deleted = false;
+
+    private LocalDateTime deletedAt;
+
     @ManyToMany
     @JoinTable(
             name = "part_car_models",
@@ -56,4 +64,18 @@ public class PartEntity {
             inverseJoinColumns = @JoinColumn(name = "car_model_id")
     )
     private Set<CarModelEntity> compatibleModels = new HashSet<>();
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void setCreatedAt() {
+        createdAt = LocalDateTime.now();
+    }
+
+    public void markDeleted() {
+        deleted = true;
+        deletedAt = LocalDateTime.now();
+        active = false;
+    }
 }

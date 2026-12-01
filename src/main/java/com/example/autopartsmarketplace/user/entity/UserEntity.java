@@ -49,6 +49,11 @@ public class UserEntity implements UserDetails {
     @Column(nullable = false)
     private Boolean active = true;
 
+    @Column(nullable = false)
+    private Boolean deleted = false;
+
+    private LocalDateTime deletedAt;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "userRoles",
@@ -98,5 +103,11 @@ public class UserEntity implements UserDetails {
     @Override
     public boolean isEnabled() {
         return active;
+    }
+
+    public void markDeleted() {
+        deleted = true;
+        deletedAt = LocalDateTime.now();
+        active = false;
     }
 }

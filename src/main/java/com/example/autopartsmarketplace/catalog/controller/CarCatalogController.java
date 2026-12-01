@@ -15,6 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.autopartsmarketplace.catalog.dto.PartResponseDto;
 import com.example.autopartsmarketplace.enums.PartCategory;
 import org.springframework.web.bind.annotation.RequestParam;
+import com.example.autopartsmarketplace.response.PageResponseDto;
+import org.springframework.validation.annotation.Validated;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 
 import java.util.List;
@@ -22,6 +26,7 @@ import java.util.List;
 @RestController
 @RequestMapping(ApiPaths.catalog)
 @RequiredArgsConstructor
+@Validated
 public class CarCatalogController {
 
     private final CarCatalogService carCatalogService;
@@ -56,19 +61,33 @@ public class CarCatalogController {
     }
 
     @GetMapping("/parts")
-    public ApiResponse<List<PartResponseDto>> getPartsByCarModel(
+    public ApiResponse<PageResponseDto<PartResponseDto>> getPartsByCarModel(
             @RequestParam
             @Positive(message = "Model id müsbət rəqəm olmalıdır")
             Long carModelId,
 
             @RequestParam(required = false)
-            PartCategory category
+            PartCategory category,
+
+            @RequestParam(defaultValue = "0")
+            @Min(value = 0, message = "Səhifə nömrəsi mənfi ola bilməz")
+            int page,
+
+            @RequestParam(defaultValue = "10")
+            @Min(value = 1, message = "Səhifə ölçüsü ən azı 1 olmalıdır")
+            @Max(value = 100, message = "Səhifə ölçüsü ən çox 100 ola bilər")
+            int size
     ) {
-        List<PartResponseDto> responseDtos =
-                partService.getPartsByCarModel(carModelId, category);
+        PageResponseDto<PartResponseDto> responseDto =
+                partService.getPartsByCarModel(
+                        carModelId,
+                        category,
+                        page,
+                        size
+                );
 
         return ApiResponse.success(
-                responseDtos,
+                responseDto,
                 "Ehtiyat hissələri"
         );
     }

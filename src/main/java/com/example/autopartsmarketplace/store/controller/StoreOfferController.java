@@ -14,9 +14,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.example.autopartsmarketplace.response.PageResponseDto;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @RestController
 @RequestMapping(ApiPaths.offers)
@@ -27,7 +29,7 @@ public class StoreOfferController {
     private final StoreOfferService storeOfferService;
 
     @GetMapping
-    public ApiResponse<List<StoreOfferResponseDto>> getOffersByPart(
+    public ApiResponse<PageResponseDto<StoreOfferResponseDto>> getOffersByPart(
             @RequestParam
             @Positive(message = "Hissə id müsbət rəqəm olmalıdır")
             Long partId,
@@ -57,20 +59,31 @@ public class StoreOfferController {
             Double userLongitude,
 
             @RequestParam(defaultValue = "PRICE")
-            OfferSortType sortType
+            OfferSortType sortType,
+
+            @RequestParam(defaultValue = "0")
+            @Min(value = 0, message = "Səhifə nömrəsi mənfi ola bilməz")
+            int page,
+
+            @RequestParam(defaultValue = "10")
+            @Min(value = 1, message = "Səhifə ölçüsü ən azı 1 olmalıdır")
+            @Max(value = 100, message = "Səhifə ölçüsü ən çox 100 ola bilər")
+            int size
     ) {
-        List<StoreOfferResponseDto> responseDtos =
+        PageResponseDto<StoreOfferResponseDto> responseDto =
                 storeOfferService.getOffersByPart(
                         partId,
                         minPrice,
                         maxPrice,
                         userLatitude,
                         userLongitude,
-                        sortType
+                        sortType,
+                        page,
+                        size
                 );
 
         return ApiResponse.success(
-                responseDtos,
+                responseDto,
                 "Mağazalardakı qiymət təklifləri"
         );
     }

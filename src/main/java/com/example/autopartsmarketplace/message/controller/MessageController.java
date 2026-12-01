@@ -20,9 +20,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.example.autopartsmarketplace.response.PageResponseDto;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.List;
-
+@Validated
 @RestController
 @RequestMapping(ApiPaths.messages)
 @RequiredArgsConstructor
@@ -48,16 +52,28 @@ public class MessageController {
     }
 
     @GetMapping("/conversation/{otherUserId}")
-    public ApiResponse<List<MessageResponseDto>> getConversation(
+    public ApiResponse<PageResponseDto<MessageResponseDto>>
+    getConversation(
             @AuthenticationPrincipal UserEntity currentUserEntity,
             @PathVariable
             @Positive(message = "İstifadəçi id müsbət rəqəm olmalıdır")
-            Long otherUserId
+            Long otherUserId,
+
+            @RequestParam(defaultValue = "0")
+            @Min(value = 0, message = "Səhifə nömrəsi mənfi ola bilməz")
+            int page,
+
+            @RequestParam(defaultValue = "20")
+            @Min(value = 1, message = "Səhifə ölçüsü ən azı 1 olmalıdır")
+            @Max(value = 100, message = "Səhifə ölçüsü ən çox 100 ola bilər")
+            int size
     ) {
         return ApiResponse.success(
                 messageService.getConversation(
                         currentUserEntity,
-                        otherUserId
+                        otherUserId,
+                        page,
+                        size
                 ),
                 "Yazışma"
         );

@@ -9,13 +9,16 @@ import java.util.Optional;
 public interface CartItemRepository
         extends JpaRepository<CartItemEntity, Long> {
 
-    List<CartItemEntity> findAllByUserId(Long userId);
+    List<CartItemEntity> findAllByUserIdAndDeletedFalse(
+            Long userId
+    );
 
     Optional<CartItemEntity> findByUserIdAndStoreOfferId(
             Long userId,
             Long storeOfferId
     );
-    Optional<CartItemEntity> findByIdAndUserId(
+
+    Optional<CartItemEntity> findByIdAndUserIdAndDeletedFalse(
             Long id,
             Long userId
     );

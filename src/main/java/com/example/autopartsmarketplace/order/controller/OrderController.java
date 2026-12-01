@@ -15,6 +15,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import com.example.autopartsmarketplace.order.dto.CheckoutRequestDto;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PatchMapping;
 
 import java.util.List;
 
@@ -28,11 +32,12 @@ public class OrderController {
 
     @PostMapping("/checkout")
     public ResponseEntity<ApiResponse<OrderResponseDto>> checkout(
-            @AuthenticationPrincipal UserEntity userEntity
+            @AuthenticationPrincipal UserEntity userEntity,
+            @Valid @RequestBody CheckoutRequestDto requestDto
     ) {
         return ResponseEntity.status(HttpStatus.CREATED).body(
                 ApiResponse.success(
-                        orderService.checkout(userEntity),
+                        orderService.checkout(userEntity, requestDto),
                         "Sifariş uğurla yaradıldı"
                 )
         );
@@ -61,6 +66,19 @@ public class OrderController {
                         orderId
                 ),
                 "Sifariş məlumatları"
+        );
+    }
+
+    @PatchMapping("/{orderId}/cancel")
+    public ApiResponse<OrderResponseDto> cancelOrder(
+            @AuthenticationPrincipal UserEntity userEntity,
+            @PathVariable
+            @Positive(message = "Sifariş id müsbət rəqəm olmalıdır")
+            Long orderId
+    ) {
+        return ApiResponse.success(
+                orderService.cancelOrder(userEntity, orderId),
+                "Sifariş ləğv edildi və məbləğ balansa qaytarıldı"
         );
     }
 }

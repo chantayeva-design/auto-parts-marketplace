@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.example.autopartsmarketplace.user.entity.UserEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping(ApiPaths.admin)
@@ -39,6 +42,21 @@ public class AdminController {
                         requestDto.getRole()
                 ),
                 "İstifadəçiyə rol əlavə edildi"
+        );
+    }
+
+    @DeleteMapping("/users/{userId}")
+    public ApiResponse<Void> deleteUser(
+            @AuthenticationPrincipal UserEntity adminEntity,
+            @PathVariable
+            @Positive(message = "İstifadəçi id müsbət rəqəm olmalıdır")
+            Long userId
+    ) {
+        adminService.deleteUser(adminEntity, userId);
+
+        return ApiResponse.success(
+                null,
+                "İstifadəçi silindi"
         );
     }
 }

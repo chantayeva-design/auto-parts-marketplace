@@ -15,6 +15,9 @@ import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import jakarta.persistence.PrePersist;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(
@@ -42,4 +45,27 @@ public class CartItemEntity {
 
     @Column(nullable = false)
     private Integer quantity;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void setCreatedAt() {
+        createdAt = LocalDateTime.now();
+    }
+    @Column(nullable = false)
+    private Boolean deleted = false;
+
+    @Column
+    private LocalDateTime deletedAt;
+
+    public void markDeleted() {
+        deleted = true;
+        deletedAt = LocalDateTime.now();
+    }
+
+    public void restore() {
+        deleted = false;
+        deletedAt = null;
+    }
 }
